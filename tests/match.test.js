@@ -17,7 +17,7 @@ let m;
 while ((m = cardRe.exec(index))) {
   cards.push({ rooms: m[1], slug: m[2] });
 }
-if (cards.length !== 22) throw new Error("expected 22 cards, got " + cards.length);
+if (cards.length !== 29) throw new Error("expected 29 cards, got " + cards.length);
 
 function blob(card) {
   const base = (fixes.find((f) => f.slug === card.slug) || {}).text || "";
@@ -60,7 +60,7 @@ function assertEqual(actual, expected, label) {
 }
 
 const all = slugs("").any;
-if (all.length !== 22) {
+if (all.length !== 29) {
   console.error("empty query", all.length);
   process.exitCode = 1;
 }
@@ -99,6 +99,7 @@ assertIncludes(slugs("gutters").exact, "clear-gutters-and-downspouts", "gutters"
 assertIncludes(slugs("washer hose").exact, "check-washing-machine-hoses", "washer hose");
 assertIncludes(slugs("ice").exact, "wash-the-ice-bin", "ice");
 assertExcludes(slugs("ice").exact, "dont-pour-grease-down-the-sink", "ice narrow");
+assertIncludes(slugs("bathroom fan").exact, "run-the-bathroom-fan", "bathroom fan");
 assertIncludes(slugs("door").exact, "fix-a-drafty-door", "door");
 assertExcludes(slugs("door").any, "disconnect-garden-hoses", "door not outdoor");
 
