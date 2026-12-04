@@ -23,11 +23,9 @@ export default {
       if (!/(^|\.)amazon\.com$/.test(link.hostname) || link.searchParams.get("tag") !== TAG) return new Response(null, quiet);
       const product = (link.searchParams.get("k") || "").slice(0, 120);
       const kind = body.test === true ? "test" : "click";
-      env.CLICKS.writeDataPoint({
-        indexes: [path.slice(0, 90)],
-        blobs: [path, kind, product, (link.origin + link.pathname + link.search).slice(0, 300)],
-        doubles: [1],
-      });
+      await env.DB.prepare("INSERT INTO clicks (page, product, href, kind) VALUES (?1, ?2, ?3, ?4)")
+        .bind(path, product, (link.origin + link.pathname + link.search).slice(0, 300), kind)
+        .run();
     } catch (e) {}
     return new Response(null, quiet);
   },
