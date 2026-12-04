@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+try{var bibText=localStorage.getItem("bib-text");if(bibText==="large"||bibText==="larger")document.documentElement.setAttribute("data-text",bibText);}catch(e){}
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Check Under Every Sink | Before It Breaks</title>
@@ -8,38 +11,69 @@
 <link rel="icon" href="../favicon.png">
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
-<body>
+<body data-page="fix">
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap header-row">
+  <div class="sticky-tools">
+    <div class="wrap tools-row">
+      <nav class="main-nav" aria-label="Main">
+        <a class="nav-btn nav-home" href="../index.html">Home</a>
+        <a class="nav-btn nav-back" id="go-back" href="../index.html">Back</a>
+      </nav>
+      <form class="search" role="search" action="../index.html" method="get">
+        <label class="search-label" for="q">Search fixes</label>
+        <div class="search-row">
+          <input id="q" name="q" type="search" placeholder="toilet, filter, winter" autocomplete="off" spellcheck="true" enterkeyhint="search">
+          <button type="submit" class="search-go">Search</button>
+          <button type="button" class="clear-search" id="clear-search" hidden>Clear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="wrap identity">
     <a class="brand" href="../index.html">
-      <img src="../assets/logo-96.png" alt="" width="48" height="48">
+      <img src="../assets/logo-96.png" alt="" width="64" height="64">
       <span class="brand-text"><span class="brand-name">Before It Breaks</span><span class="brand-tag">Small fixes. Big savings.</span></span>
     </a>
-    <nav class="nav" aria-label="Main"><a href="../index.html">Fixes</a><a href="../about.html">About</a><a href="https://www.facebook.com/beforeitbreakstips/" rel=noopener target=_blank>Facebook</a></nav>
+    <div class="text-size" role="group" aria-labelledby="text-size-label">
+      <span class="text-size-label" id="text-size-label">Text size</span>
+      <button type="button" data-text="medium" aria-pressed="true">Medium</button>
+      <button type="button" data-text="large" aria-pressed="false">Large</button>
+      <button type="button" data-text="larger" aria-pressed="false">Larger</button>
+    </div>
+    <nav class="more-nav" aria-label="More pages">
+      <a href="../about.html">About</a>
+      <a href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Facebook page<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
   </div>
+  <p class="disclose-bar">As an Amazon Associate I earn from qualifying purchases. Some links on this site may be affiliate links. <a href="../affiliate-disclosure.html">Read the affiliate disclosure</a>.</p>
+  <p class="sr-only" id="text-size-status" aria-live="polite"></p>
 </header>
-<p class="disclose-bar">As an Amazon Associate I earn from qualifying purchases. Some links on this site may be affiliate links. <a href="../affiliate-disclosure.html">Learn more</a></p>
-<main class="fix-main">
+<main id="main" class="fix-main" tabindex="-1">
 <div class="wrap narrow">
-  <a class="back" href="../index.html">← All fixes</a>
-  <div class="fix-kicker"><a class="chip" href="../index.html?room=Plumbing">Plumbing</a><span class="time">About 2 min</span></div>
+
+
+  <div class="fix-kicker"><p class="time">Takes about 2 minutes</p><a class="room-link" href="../index.html?room=Plumbing">More plumbing fixes</a></div>
   <h1>Check Under Every Sink</h1>
   <p class="fix-lede">A small leak caught early is a cheap fix. One found months later can mean rot and mold.</p>
+  <aside class="safety"><h2>Safety note</h2><p>If you find an active leak, close the shutoff valve under the sink and call a plumber if you can&#x27;t fix it.</p></aside>
+  <div class="steps-toolbar"><h2 id="steps-heading">How to do it</h2><button type="button" class="btn btn-secondary" id="print-steps">Print these steps</button></div>
+  <ol class="steps" role="list"><li role="listitem"><span class="num" aria-hidden="true">1</span><div><h3>Grab a flashlight</h3><p>Open each sink cabinet and shine a light on the pipes.</p></div></li><li role="listitem"><span class="num" aria-hidden="true">2</span><div><h3>Look for drips</h3><p>Check the joints and the shutoff valves for drips.</p></div></li><li role="listitem"><span class="num" aria-hidden="true">3</span><div><h3>Feel for damp</h3><p>Feel the pipes and the cabinet floor for damp spots.</p></div></li><li role="listitem"><span class="num" aria-hidden="true">4</span><div><h3>Look for stains</h3><p>Water stains or warped wood mean a slow leak has been there a while.</p></div></li></ol>
   <figure class="fix-hero-img"><img src="../img/check-under-every-sink.jpg" alt="Before It Breaks illustration: Check Under Every Sink" width="1080" height="1350"></figure>
-  <p class="seen">As seen in our Facebook photo. <a href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Follow Before It Breaks</a></p>
-  <h2>How to do it</h2>
-  <ol class="steps"><li><span class="num">1</span><div><h3>Grab a flashlight</h3><p>Open each sink cabinet and shine a light on the pipes.</p></div></li><li><span class="num">2</span><div><h3>Look for drips</h3><p>Check the joints and the shutoff valves for drips.</p></div></li><li><span class="num">3</span><div><h3>Feel for damp</h3><p>Feel the pipes and the cabinet floor for damp spots.</p></div></li><li><span class="num">4</span><div><h3>Look for stains</h3><p>Water stains or warped wood mean a slow leak has been there a while.</p></div></li></ol>
-  <aside class="safety"><strong>Safety note</strong><p>If you find an active leak, close the shutoff valve under the sink and call a plumber if you can&#x27;t fix it.</p></aside>
+  <p class="seen">As seen in our Facebook photo. <a href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Follow Before It Breaks<span class="sr-only"> (opens in a new tab)</span></a></p>
+
   <h2>What you’ll need</h2><div class="products"><article class="product"><div><h3>Flashlight</h3><p class="why">A bright light makes small drips easy to see.</p>
-<p class="price-line">Check price at the store</p><div class="stores"><a class="store primary" href="https://www.amazon.com/s?k=led+flashlight" rel="nofollow noopener" target="_blank">Amazon</a><a class="store" href="https://www.homedepot.com/s/led%20flashlight" rel="nofollow noopener" target="_blank">Home Depot</a><a class="store" href="https://www.lowes.com/search?searchTerm=led+flashlight" rel="nofollow noopener" target="_blank">Lowe’s</a></div></div></article><article class="product"><div><h3>Water leak sensor</h3><p class="why">Sounds off if water shows up under the sink.</p>
-<p class="price-line">Check price at the store</p><div class="stores"><a class="store primary" href="https://www.amazon.com/s?k=water+leak+detector+sensor" rel="nofollow noopener" target="_blank">Amazon</a><a class="store" href="https://www.homedepot.com/s/water%20leak%20detector%20sensor" rel="nofollow noopener" target="_blank">Home Depot</a><a class="store" href="https://www.lowes.com/search?searchTerm=water+leak+detector+sensor" rel="nofollow noopener" target="_blank">Lowe’s</a></div></div></article></div>
+<p class="price-line">Check price at the store</p><div class="stores"><a class="store primary" href="https://www.amazon.com/s?k=led+flashlight" rel="nofollow noopener" target="_blank">Find it on Amazon<span class="btn-note">Opens a new tab</span></a><a class="store" href="https://www.homedepot.com/s/led%20flashlight" rel="nofollow noopener" target="_blank">Find it on Home Depot<span class="btn-note">Opens a new tab</span></a><a class="store" href="https://www.lowes.com/search?searchTerm=led+flashlight" rel="nofollow noopener" target="_blank">Find it on Lowe’s<span class="btn-note">Opens a new tab</span></a></div></div></article><article class="product"><div><h3>Water leak sensor</h3><p class="why">Sounds off if water shows up under the sink.</p>
+<p class="price-line">Check price at the store</p><div class="stores"><a class="store primary" href="https://www.amazon.com/s?k=water+leak+detector+sensor" rel="nofollow noopener" target="_blank">Find it on Amazon<span class="btn-note">Opens a new tab</span></a><a class="store" href="https://www.homedepot.com/s/water%20leak%20detector%20sensor" rel="nofollow noopener" target="_blank">Find it on Home Depot<span class="btn-note">Opens a new tab</span></a><a class="store" href="https://www.lowes.com/search?searchTerm=water+leak+detector+sensor" rel="nofollow noopener" target="_blank">Find it on Lowe’s<span class="btn-note">Opens a new tab</span></a></div></div></article></div>
 <p class="note">Store buttons open a search on the retailer’s site. Prices aren’t listed here because they change. As an Amazon Associate I earn from qualifying purchases.</p>
+<p class="page-actions"><a class="btn back-to-list" href="../index.html">Back to all fixes</a></p>
+
 </div>
 <section class="newsletter" aria-labelledby="nl-h">
   <div class="nl-inner">
     <h2 id="nl-h">Get the monthly checklist</h2>
     <p>A short list of small jobs for each month is coming soon. For now, follow us on Facebook to get new fixes as they post.</p>
-    <a class="btn" href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Follow on Facebook</a>
+    <a class="btn" href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Follow on Facebook<span class="btn-note">Opens a new tab</span></a>
   </div>
 </section>
 </main>
@@ -52,11 +86,12 @@
       <a href="../about.html">About</a>
       <a href="../affiliate-disclosure.html">Affiliate Disclosure</a>
       <a href="../privacy.html">Privacy Policy</a>
-      <a href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Facebook Page</a>
+      <a href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Facebook Page<span class="sr-only"> (opens in a new tab)</span></a>
     </nav>
     <p class="footer-disclose">As an Amazon Associate I earn from qualifying purchases.</p>
     <p class="footer-legal">General home-maintenance information only, not professional advice. For gas, electrical panels, roofs, or structural work, hire a licensed pro.</p>
   </div>
 </footer>
+<script src="../assets/nav.js"></script>
 </body>
 </html>

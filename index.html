@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+try{var bibText=localStorage.getItem("bib-text");if(bibText==="large"||bibText==="larger")document.documentElement.setAttribute("data-text",bibText);}catch(e){}
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Before It Breaks | The Fix Library</title>
@@ -8,135 +11,260 @@
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap header-row">
+  <div class="sticky-tools">
+    <div class="wrap tools-row">
+      <nav class="main-nav" aria-label="Main">
+        <a class="nav-btn nav-home" href="index.html" aria-current="page">Home</a>
+        <a class="nav-btn nav-back" id="go-back" href="index.html">Back</a>
+      </nav>
+      <form class="search" role="search" action="index.html" method="get">
+        <label class="search-label" for="q">Search fixes</label>
+        <div class="search-row">
+          <input id="q" name="q" type="search" placeholder="toilet, filter, winter" autocomplete="off" spellcheck="true" enterkeyhint="search">
+          <button type="submit" class="search-go">Search</button>
+          <button type="button" class="clear-search" id="clear-search" hidden>Clear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="wrap identity">
     <a class="brand" href="index.html">
-      <img src="assets/logo-96.png" alt="" width="48" height="48">
+      <img src="assets/logo-96.png" alt="" width="64" height="64">
       <span class="brand-text"><span class="brand-name">Before It Breaks</span><span class="brand-tag">Small fixes. Big savings.</span></span>
     </a>
-    <nav class="nav" aria-label="Main"><a href="index.html" class=is-current>Fixes</a><a href="about.html">About</a><a href="https://www.facebook.com/beforeitbreakstips/" rel=noopener target=_blank>Facebook</a></nav>
+    <div class="text-size" role="group" aria-labelledby="text-size-label">
+      <span class="text-size-label" id="text-size-label">Text size</span>
+      <button type="button" data-text="medium" aria-pressed="true">Medium</button>
+      <button type="button" data-text="large" aria-pressed="false">Large</button>
+      <button type="button" data-text="larger" aria-pressed="false">Larger</button>
+    </div>
+    <nav class="more-nav" aria-label="More pages">
+      <a href="about.html">About</a>
+      <a href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Facebook page<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
   </div>
+  <p class="disclose-bar">As an Amazon Associate I earn from qualifying purchases. Some links on this site may be affiliate links. <a href="affiliate-disclosure.html">Read the affiliate disclosure</a>.</p>
+  <p class="sr-only" id="text-size-status" aria-live="polite"></p>
 </header>
-<p class="disclose-bar">As an Amazon Associate I earn from qualifying purchases. Some links on this site may be affiliate links. <a href="affiliate-disclosure.html">Learn more</a></p>
-<main>
+<main id="main" tabindex="-1">
 <section class="hero"><div class="wrap">
-  <p class="eyebrow">The Fix Library</p>
+  <p class="eyebrow">The fix library</p>
   <h1>Every tip. The exact items to do it.</h1>
   <p class="lede">Saw a Before It Breaks post on Facebook? Find the fix here, with simple steps and the few things you need.</p>
-  <form class="search" role="search" onsubmit="return false">
-    <label for="q" class="sr-only">Search fixes</label>
-    <input id="q" type="search" placeholder="Search fixes, like toilet or filter" autocomplete="off">
-    <button type="submit">Search</button>
-  </form>
+  <noscript><p class="noscript-note">The search box needs JavaScript. You can still scroll the list and open any fix.</p></noscript>
 </div></section>
-<section class="cats"><div class="wrap">
-  <h2>Browse by room</h2>
-  <div class="chip-row"><button class="chip is-on" type="button" data-room="">All</button><button class="chip" type="button" data-room="Kitchen">Kitchen</button><button class="chip" type="button" data-room="Cleaning">Cleaning</button><button class="chip" type="button" data-room="HVAC">HVAC</button><button class="chip" type="button" data-room="Plumbing">Plumbing</button><button class="chip" type="button" data-room="Seasonal">Seasonal</button><button class="chip" type="button" data-room="Safety">Safety</button></div>
+<section class="cats" aria-labelledby="rooms-heading"><div class="wrap">
+  <h2 id="rooms-heading">Browse by room</h2>
+  <div class="chip-row" role="group" aria-label="Rooms">
+    <button class="chip is-on" type="button" data-room="" aria-pressed="true">All fixes</button>
+    <button class="chip" type="button" data-room="Kitchen" aria-pressed="false">Kitchen</button>
+    <button class="chip" type="button" data-room="Cleaning" aria-pressed="false">Cleaning</button>
+    <button class="chip" type="button" data-room="HVAC" aria-pressed="false">Heating and air</button>
+    <button class="chip" type="button" data-room="Plumbing" aria-pressed="false">Plumbing</button>
+    <button class="chip" type="button" data-room="Seasonal" aria-pressed="false">Seasonal</button>
+    <button class="chip" type="button" data-room="Safety" aria-pressed="false">Safety</button>
+  </div>
 </div></section>
-<section class="section"><div class="wrap">
-  <p class="count" id="count" aria-live="polite">22 fixes</p>
-  <div class="card-grid" id="grid"><article class="card" data-rooms="Plumbing">
-<a class="card-img" href="fixes/find-the-main-water-shutoff.html"><img src="img/find-the-main-water-shutoff-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">Plumbing</span><span class="time">5 min</span></div>
-<h3><a href="fixes/find-the-main-water-shutoff.html">Find the Main Water Shutoff</a></h3><p>If a pipe bursts, the first few minutes decide how much damage you get. Find your main water shutoff today, before you need it.</p>
-<a class="shop-link" href="fixes/find-the-main-water-shutoff.html">See the fix</a></div></article><article class="card" data-rooms="Seasonal Plumbing">
-<a class="card-img" href="fixes/disconnect-garden-hoses.html"><img src="img/disconnect-garden-hoses-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">Seasonal</span><span class="tag">Plumbing</span><span class="time">10 min</span></div>
-<h3><a href="fixes/disconnect-garden-hoses.html">Disconnect Garden Hoses Before a Freeze</a></h3><p>A hose left on the outdoor faucet over winter can trap water that freezes, which can crack the faucet or the pipe behind the wall.</p>
-<a class="shop-link" href="fixes/disconnect-garden-hoses.html">See the fix</a></div></article><article class="card" data-rooms="HVAC">
-<a class="card-img" href="fixes/check-your-furnace-filter.html"><img src="img/check-your-furnace-filter-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">HVAC</span><span class="time">10 min</span></div>
-<h3><a href="fixes/check-your-furnace-filter.html">Check Your Furnace Filter</a></h3><p>A dirty furnace filter makes the system work harder and can cut the airflow to your rooms.</p>
-<a class="shop-link" href="fixes/check-your-furnace-filter.html">See the fix</a></div></article><article class="card" data-rooms="Seasonal Plumbing">
-<a class="card-img" href="fixes/faucet-covers-and-pipe-insulation.html"><img src="img/faucet-covers-and-pipe-insulation-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">Seasonal</span><span class="tag">Plumbing</span><span class="time">10 min</span></div>
-<h3><a href="fixes/faucet-covers-and-pipe-insulation.html">Faucet Covers and Pipe Insulation</a></h3><p>Two cheap upgrades for outdoor faucets and exposed pipes, and both install in minutes with no tools.</p>
-<a class="shop-link" href="fixes/faucet-covers-and-pipe-insulation.html">See the fix</a></div></article><article class="card" data-rooms="Kitchen Plumbing">
-<a class="card-img" href="fixes/dont-pour-grease-down-the-sink.html"><img src="img/dont-pour-grease-down-the-sink-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">Kitchen</span><span class="tag">Plumbing</span><span class="time">2 min</span></div>
-<h3><a href="fixes/dont-pour-grease-down-the-sink.html">Don&#x27;t Pour Grease Down the Sink</a></h3><p>Grease, fat, and oil cool and harden in your pipes and the sewer line, even if you chase them with hot water.</p>
-<a class="shop-link" href="fixes/dont-pour-grease-down-the-sink.html">See the fix</a></div></article><article class="card" data-rooms="HVAC Seasonal">
-<a class="card-img" href="fixes/ceiling-fan-winter-direction.html"><img src="img/ceiling-fan-winter-direction-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">HVAC</span><span class="tag">Seasonal</span><span class="time">2 min</span></div>
-<h3><a href="fixes/ceiling-fan-winter-direction.html">Switch Your Ceiling Fan for Winter</a></h3><p>A free comfort trick: in winter, a ceiling fan on low can gently push the warm air near the ceiling back down.</p>
-<a class="shop-link" href="fixes/ceiling-fan-winter-direction.html">See the fix</a></div></article><article class="card" data-rooms="Seasonal">
-<a class="card-img" href="fixes/clear-gutters-and-downspouts.html"><img src="img/clear-gutters-and-downspouts-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">Seasonal</span><span class="time">1 hr</span></div>
-<h3><a href="fixes/clear-gutters-and-downspouts.html">Clear Gutters and Aim Downspouts Away</a></h3><p>Once most leaves have dropped, clear your gutters and make sure downspouts send water away from the foundation, not right next to it.</p>
-<a class="shop-link" href="fixes/clear-gutters-and-downspouts.html">See the fix</a></div></article><article class="card" data-rooms="Safety">
-<a class="card-img" href="fixes/test-your-smoke-alarms.html"><img src="img/test-your-smoke-alarms-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">Safety</span><span class="time">5 min</span></div>
-<h3><a href="fixes/test-your-smoke-alarms.html">Test Your Smoke Alarms</a></h3><p>Smoke alarms only help if they work. A monthly test takes seconds.</p>
-<a class="shop-link" href="fixes/test-your-smoke-alarms.html">See the fix</a></div></article><article class="card" data-rooms="Seasonal Safety">
-<a class="card-img" href="fixes/holiday-lights-safety.html"><img src="img/holiday-lights-safety-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">Seasonal</span><span class="tag">Safety</span><span class="time">20 min</span></div>
-<h3><a href="fixes/holiday-lights-safety.html">Hang Holiday Lights Safely</a></h3><p>Before the lights go up, a quick inspection and the right gear keep your display safe all season.</p>
-<a class="shop-link" href="fixes/holiday-lights-safety.html">See the fix</a></div></article><article class="card" data-rooms="Seasonal Safety">
-<a class="card-img" href="fixes/real-christmas-tree-safety.html"><img src="img/real-christmas-tree-safety-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">Seasonal</span><span class="tag">Safety</span><span class="time">10 min</span></div>
-<h3><a href="fixes/real-christmas-tree-safety.html">Keep a Real Tree Safe</a></h3><p>A fresh, watered tree is much harder to ignite than a dry one.</p>
-<a class="shop-link" href="fixes/real-christmas-tree-safety.html">See the fix</a></div></article><article class="card" data-rooms="Plumbing">
-<a class="card-img" href="fixes/check-washing-machine-hoses.html"><img src="img/check-washing-machine-hoses-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">Plumbing</span><span class="time">15 min</span></div>
-<h3><a href="fixes/check-washing-machine-hoses.html">Check Your Washing Machine Hoses</a></h3><p>Rubber washer hoses can burst and put gallons of water on the floor in minutes.</p>
-<a class="shop-link" href="fixes/check-washing-machine-hoses.html">See the fix</a></div></article><article class="card" data-rooms="HVAC Safety">
-<a class="card-img" href="fixes/space-heater-safety.html"><img src="img/space-heater-safety-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">HVAC</span><span class="tag">Safety</span><span class="time">2 min</span></div>
-<h3><a href="fixes/space-heater-safety.html">Use a Space Heater Safely</a></h3><p>Space heaters are handy in winter, but they need room and the right outlet.</p>
-<a class="shop-link" href="fixes/space-heater-safety.html">See the fix</a></div></article><article class="card" data-rooms="Kitchen Plumbing">
-<a class="card-img" href="fixes/garbage-disposal-dos-and-donts.html"><img src="img/garbage-disposal-dos-and-donts-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">Kitchen</span><span class="tag">Plumbing</span><span class="time">1 min</span></div>
-<h3><a href="fixes/garbage-disposal-dos-and-donts.html">What Not to Put Down the Disposal</a></h3><p>Big cooking days are busy days for plumbers. A few habits keep the disposal running.</p>
-<a class="shop-link" href="fixes/garbage-disposal-dos-and-donts.html">See the fix</a></div></article><article class="card" data-rooms="HVAC Cleaning">
-<a class="card-img" href="fixes/stop-window-condensation.html"><img src="img/stop-window-condensation-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">HVAC</span><span class="tag">Cleaning</span><span class="time">5 min</span></div>
-<h3><a href="fixes/stop-window-condensation.html">Stop Wet Windows in Winter</a></h3><p>Waking up to wet windows is common once the heat kicks on, but that water can stain the paint and rot the sill if it sits there.</p>
-<a class="shop-link" href="fixes/stop-window-condensation.html">See the fix</a></div></article><article class="card" data-rooms="Kitchen Cleaning">
-<a class="card-img" href="fixes/degrease-the-range-hood-filter.html"><img src="img/degrease-the-range-hood-filter-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">Kitchen</span><span class="tag">Cleaning</span><span class="time">15 min</span></div>
-<h3><a href="fixes/degrease-the-range-hood-filter.html">Degrease the Range Hood Filter</a></h3><p>After a lot of cooking, your range hood filter is probably coated in grease. Most metal mesh filters pop right out.</p>
-<a class="shop-link" href="fixes/degrease-the-range-hood-filter.html">See the fix</a></div></article><article class="card" data-rooms="Safety">
-<a class="card-img" href="fixes/carbon-monoxide-alarms.html"><img src="img/carbon-monoxide-alarms-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">Safety</span><span class="time">5 min</span></div>
-<h3><a href="fixes/carbon-monoxide-alarms.html">Carbon Monoxide Alarms</a></h3><p>If your home has gas appliances, a fireplace, or an attached garage, you need carbon monoxide (CO) alarms. CO has no smell or color.</p>
-<a class="shop-link" href="fixes/carbon-monoxide-alarms.html">See the fix</a></div></article><article class="card" data-rooms="Plumbing">
-<a class="card-img" href="fixes/check-under-every-sink.html"><img src="img/check-under-every-sink-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">Plumbing</span><span class="time">2 min</span></div>
-<h3><a href="fixes/check-under-every-sink.html">Check Under Every Sink</a></h3><p>A small leak caught early is a cheap fix. One found months later can mean rot and mold.</p>
-<a class="shop-link" href="fixes/check-under-every-sink.html">See the fix</a></div></article><article class="card" data-rooms="Safety Kitchen">
-<a class="card-img" href="fixes/check-your-fire-extinguisher.html"><img src="img/check-your-fire-extinguisher-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">Safety</span><span class="tag">Kitchen</span><span class="time">1 min</span></div>
-<h3><a href="fixes/check-your-fire-extinguisher.html">Check Your Fire Extinguisher</a></h3><p>Take 10 seconds to make sure your fire extinguisher is ready.</p>
-<a class="shop-link" href="fixes/check-your-fire-extinguisher.html">See the fix</a></div></article><article class="card" data-rooms="Plumbing">
-<a class="card-img" href="fixes/is-your-toilet-running.html"><img src="img/is-your-toilet-running-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">Plumbing</span><span class="time">15 min</span></div>
-<h3><a href="fixes/is-your-toilet-running.html">Is Your Toilet Running?</a></h3><p>Hear your toilet refill when nobody used it? A leaky flapper is a common cause, and this test takes 15 minutes.</p>
-<a class="shop-link" href="fixes/is-your-toilet-running.html">See the fix</a></div></article><article class="card" data-rooms="Seasonal HVAC">
-<a class="card-img" href="fixes/fix-a-drafty-door.html"><img src="img/fix-a-drafty-door-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">Seasonal</span><span class="tag">HVAC</span><span class="time">20 min</span></div>
-<h3><a href="fixes/fix-a-drafty-door.html">Fix a Drafty Front Door</a></h3><p>If you can see daylight around your front door, your heat is leaking out too.</p>
-<a class="shop-link" href="fixes/fix-a-drafty-door.html">See the fix</a></div></article><article class="card" data-rooms="Safety">
-<a class="card-img" href="fixes/test-gfci-outlets.html"><img src="img/test-gfci-outlets-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">Safety</span><span class="time">5 min</span></div>
-<h3><a href="fixes/test-gfci-outlets.html">Test Your GFCI Outlets</a></h3><p>Those outlets with TEST and RESET buttons in your kitchen and bathrooms are GFCIs, and they can wear out.</p>
-<a class="shop-link" href="fixes/test-gfci-outlets.html">See the fix</a></div></article><article class="card" data-rooms="Kitchen Cleaning">
-<a class="card-img" href="fixes/wash-the-ice-bin.html"><img src="img/wash-the-ice-bin-sm.jpg" alt="" loading="lazy" width="540" height="675"></a>
-<div class="card-body"><div class="meta"><span class="tag">Kitchen</span><span class="tag">Cleaning</span><span class="time">15 min</span></div>
-<h3><a href="fixes/wash-the-ice-bin.html">Wash the Fridge Ice Bin</a></h3><p>If the ice tastes stale or smells like leftovers, empty the bin and start fresh.</p>
-<a class="shop-link" href="fixes/wash-the-ice-bin.html">See the fix</a></div></article></div>
-  <p class="empty" id="empty" hidden>No fixes match that yet. Try another word, or <a href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">ask us on Facebook</a>.</p>
+<section class="section" aria-labelledby="fixes-heading"><div class="wrap">
+  <h2 id="fixes-heading">All the fixes</h2>
+  <p class="count" id="count" tabindex="-1">Showing 22 fixes</p>
+  <p class="sr-only" id="count-live" aria-live="polite" aria-atomic="true">Showing 22 fixes</p>
+  <div class="card-grid" id="grid">
+<article class="card" data-rooms="Plumbing">
+<a class="card-link" href="fixes/find-the-main-water-shutoff.html">
+<img src="img/find-the-main-water-shutoff-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Find the Main Water Shutoff</h3>
+<p class="meta"><span class="tag">Plumbing</span> <span class="time">About 5 minutes</span></p>
+<p class="card-summary">If a pipe bursts, the first few minutes decide how much damage you get. Find your main water shutoff today, before you need it.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="Seasonal Plumbing">
+<a class="card-link" href="fixes/disconnect-garden-hoses.html">
+<img src="img/disconnect-garden-hoses-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Disconnect Garden Hoses Before a Freeze</h3>
+<p class="meta"><span class="tag">Seasonal</span><span class="tag">Plumbing</span> <span class="time">About 10 minutes</span></p>
+<p class="card-summary">A hose left on the outdoor faucet over winter can trap water that freezes, which can crack the faucet or the pipe behind the wall.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="HVAC">
+<a class="card-link" href="fixes/check-your-furnace-filter.html">
+<img src="img/check-your-furnace-filter-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Check Your Furnace Filter</h3>
+<p class="meta"><span class="tag">Heating and air</span> <span class="time">About 10 minutes</span></p>
+<p class="card-summary">A dirty furnace filter makes the system work harder and can cut the airflow to your rooms.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="Seasonal Plumbing">
+<a class="card-link" href="fixes/faucet-covers-and-pipe-insulation.html">
+<img src="img/faucet-covers-and-pipe-insulation-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Faucet Covers and Pipe Insulation</h3>
+<p class="meta"><span class="tag">Seasonal</span><span class="tag">Plumbing</span> <span class="time">About 10 minutes</span></p>
+<p class="card-summary">Two cheap upgrades for outdoor faucets and exposed pipes, and both install in minutes with no tools.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="Kitchen Plumbing">
+<a class="card-link" href="fixes/dont-pour-grease-down-the-sink.html">
+<img src="img/dont-pour-grease-down-the-sink-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Don&#x27;t Pour Grease Down the Sink</h3>
+<p class="meta"><span class="tag">Kitchen</span><span class="tag">Plumbing</span> <span class="time">About 2 minutes</span></p>
+<p class="card-summary">Grease, fat, and oil cool and harden in your pipes and the sewer line, even if you chase them with hot water.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="HVAC Seasonal">
+<a class="card-link" href="fixes/ceiling-fan-winter-direction.html">
+<img src="img/ceiling-fan-winter-direction-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Switch Your Ceiling Fan for Winter</h3>
+<p class="meta"><span class="tag">Heating and air</span><span class="tag">Seasonal</span> <span class="time">About 2 minutes</span></p>
+<p class="card-summary">A free comfort trick: in winter, a ceiling fan on low can gently push the warm air near the ceiling back down.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="Seasonal">
+<a class="card-link" href="fixes/clear-gutters-and-downspouts.html">
+<img src="img/clear-gutters-and-downspouts-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Clear Gutters and Aim Downspouts Away</h3>
+<p class="meta"><span class="tag">Seasonal</span> <span class="time">About 1 hour</span></p>
+<p class="card-summary">Once most leaves have dropped, clear your gutters and make sure downspouts send water away from the foundation, not right next to it.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="Safety">
+<a class="card-link" href="fixes/test-your-smoke-alarms.html">
+<img src="img/test-your-smoke-alarms-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Test Your Smoke Alarms</h3>
+<p class="meta"><span class="tag">Safety</span> <span class="time">About 5 minutes</span></p>
+<p class="card-summary">Smoke alarms only help if they work. A monthly test takes seconds.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="Seasonal Safety">
+<a class="card-link" href="fixes/holiday-lights-safety.html">
+<img src="img/holiday-lights-safety-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Hang Holiday Lights Safely</h3>
+<p class="meta"><span class="tag">Seasonal</span><span class="tag">Safety</span> <span class="time">About 20 minutes</span></p>
+<p class="card-summary">Before the lights go up, a quick inspection and the right gear keep your display safe all season.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="Seasonal Safety">
+<a class="card-link" href="fixes/real-christmas-tree-safety.html">
+<img src="img/real-christmas-tree-safety-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Keep a Real Tree Safe</h3>
+<p class="meta"><span class="tag">Seasonal</span><span class="tag">Safety</span> <span class="time">About 10 minutes</span></p>
+<p class="card-summary">A fresh, watered tree is much harder to ignite than a dry one.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="Plumbing">
+<a class="card-link" href="fixes/check-washing-machine-hoses.html">
+<img src="img/check-washing-machine-hoses-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Check Your Washing Machine Hoses</h3>
+<p class="meta"><span class="tag">Plumbing</span> <span class="time">About 15 minutes</span></p>
+<p class="card-summary">Rubber washer hoses can burst and put gallons of water on the floor in minutes.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="HVAC Safety">
+<a class="card-link" href="fixes/space-heater-safety.html">
+<img src="img/space-heater-safety-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Use a Space Heater Safely</h3>
+<p class="meta"><span class="tag">Heating and air</span><span class="tag">Safety</span> <span class="time">About 2 minutes</span></p>
+<p class="card-summary">Space heaters are handy in winter, but they need room and the right outlet.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="Kitchen Plumbing">
+<a class="card-link" href="fixes/garbage-disposal-dos-and-donts.html">
+<img src="img/garbage-disposal-dos-and-donts-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>What Not to Put Down the Disposal</h3>
+<p class="meta"><span class="tag">Kitchen</span><span class="tag">Plumbing</span> <span class="time">About 1 minute</span></p>
+<p class="card-summary">Big cooking days are busy days for plumbers. A few habits keep the disposal running.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="HVAC Cleaning">
+<a class="card-link" href="fixes/stop-window-condensation.html">
+<img src="img/stop-window-condensation-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Stop Wet Windows in Winter</h3>
+<p class="meta"><span class="tag">Heating and air</span><span class="tag">Cleaning</span> <span class="time">About 5 minutes</span></p>
+<p class="card-summary">Waking up to wet windows is common once the heat kicks on, but that water can stain the paint and rot the sill if it sits there.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="Kitchen Cleaning">
+<a class="card-link" href="fixes/degrease-the-range-hood-filter.html">
+<img src="img/degrease-the-range-hood-filter-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Degrease the Range Hood Filter</h3>
+<p class="meta"><span class="tag">Kitchen</span><span class="tag">Cleaning</span> <span class="time">About 15 minutes</span></p>
+<p class="card-summary">After a lot of cooking, your range hood filter is probably coated in grease. Most metal mesh filters pop right out.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="Safety">
+<a class="card-link" href="fixes/carbon-monoxide-alarms.html">
+<img src="img/carbon-monoxide-alarms-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Carbon Monoxide Alarms</h3>
+<p class="meta"><span class="tag">Safety</span> <span class="time">About 5 minutes</span></p>
+<p class="card-summary">If your home has gas appliances, a fireplace, or an attached garage, you need carbon monoxide (CO) alarms. CO has no smell or color.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="Plumbing">
+<a class="card-link" href="fixes/check-under-every-sink.html">
+<img src="img/check-under-every-sink-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Check Under Every Sink</h3>
+<p class="meta"><span class="tag">Plumbing</span> <span class="time">About 2 minutes</span></p>
+<p class="card-summary">A small leak caught early is a cheap fix. One found months later can mean rot and mold.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="Safety Kitchen">
+<a class="card-link" href="fixes/check-your-fire-extinguisher.html">
+<img src="img/check-your-fire-extinguisher-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Check Your Fire Extinguisher</h3>
+<p class="meta"><span class="tag">Safety</span><span class="tag">Kitchen</span> <span class="time">About 1 minute</span></p>
+<p class="card-summary">Take 10 seconds to make sure your fire extinguisher is ready.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="Plumbing">
+<a class="card-link" href="fixes/is-your-toilet-running.html">
+<img src="img/is-your-toilet-running-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Is Your Toilet Running?</h3>
+<p class="meta"><span class="tag">Plumbing</span> <span class="time">About 15 minutes</span></p>
+<p class="card-summary">Hear your toilet refill when nobody used it? A leaky flapper is a common cause, and this test takes 15 minutes.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="Seasonal HVAC">
+<a class="card-link" href="fixes/fix-a-drafty-door.html">
+<img src="img/fix-a-drafty-door-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Fix a Drafty Front Door</h3>
+<p class="meta"><span class="tag">Seasonal</span><span class="tag">Heating and air</span> <span class="time">About 20 minutes</span></p>
+<p class="card-summary">If you can see daylight around your front door, your heat is leaking out too.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="Safety">
+<a class="card-link" href="fixes/test-gfci-outlets.html">
+<img src="img/test-gfci-outlets-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Test Your Safety Outlets (GFCI)</h3>
+<p class="meta"><span class="tag">Safety</span> <span class="time">About 5 minutes</span></p>
+<p class="card-summary">Those outlets with TEST and RESET buttons in your kitchen and bathrooms are GFCIs, and they can wear out.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+<article class="card" data-rooms="Kitchen Cleaning">
+<a class="card-link" href="fixes/wash-the-ice-bin.html">
+<img src="img/wash-the-ice-bin-sm.jpg" alt="" width="540" height="675" loading="lazy">
+<h3>Wash the Fridge Ice Bin</h3>
+<p class="meta"><span class="tag">Kitchen</span><span class="tag">Cleaning</span> <span class="time">About 15 minutes</span></p>
+<p class="card-summary">If the ice tastes stale or smells like leftovers, empty the bin and start fresh.</p>
+<span class="open-fix">Open this fix</span>
+</a></article>
+  </div>
+  <div class="empty" id="empty" hidden>
+    <p id="empty-msg">Nothing matches that search.</p>
+    <button type="button" class="btn" id="clear-empty">Clear the search</button>
+    <p>Or try another word, or <a href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">ask us on Facebook<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+  </div>
 </div></section>
 <section class="newsletter" aria-labelledby="nl-h">
   <div class="nl-inner">
     <h2 id="nl-h">Get the monthly checklist</h2>
     <p>A short list of small jobs for each month is coming soon. For now, follow us on Facebook to get new fixes as they post.</p>
-    <a class="btn" href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Follow on Facebook</a>
+    <a class="btn" href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Follow on Facebook<span class="btn-note">Opens a new tab</span></a>
   </div>
 </section>
 </main>
 <script>window.FIXES = [{"slug": "find-the-main-water-shutoff", "text": "find the main water shutoff if a pipe bursts, the first few minutes decide how much damage you get. find your main water shutoff today, before you need it. water main shutoff valve burst pipe leak plumbing bright zip ties or valve tags flashlight"}, {"slug": "disconnect-garden-hoses", "text": "disconnect garden hoses before a freeze a hose left on the outdoor faucet over winter can trap water that freezes, which can crack the faucet or the pipe behind the wall. garden hose outdoor faucet spigot hose bib freeze winter frost-free seasonal plumbing hose hanger or reel insulated outdoor faucet cover"}, {"slug": "check-your-furnace-filter", "text": "check your furnace filter a dirty furnace filter makes the system work harder and can cut the airflow to your rooms. furnace filter hvac air filter heating airflow pets allergies hvac furnace filter in your size"}, {"slug": "faucet-covers-and-pipe-insulation", "text": "faucet covers and pipe insulation two cheap upgrades for outdoor faucets and exposed pipes, and both install in minutes with no tools. faucet cover pipe insulation foam sleeve freeze crawlspace garage winter seasonal plumbing insulated outdoor faucet cover foam pipe insulation sleeves"}, {"slug": "dont-pour-grease-down-the-sink", "text": "don't pour grease down the sink grease, fat, and oil cool and harden in your pipes and the sewer line, even if you chase them with hot water. grease fat oil sink drain clog kitchen cooking kitchen plumbing grease container with lid"}, {"slug": "ceiling-fan-winter-direction", "text": "switch your ceiling fan for winter a free comfort trick: in winter, a ceiling fan on low can gently push the warm air near the ceiling back down. ceiling fan clockwise winter warm air direction hvac seasonal sturdy step stool"}, {"slug": "clear-gutters-and-downspouts", "text": "clear gutters and aim downspouts away once most leaves have dropped, clear your gutters and make sure downspouts send water away from the foundation, not right next to it. gutters downspouts leaves foundation ladder fall seasonal gutter scoop work gloves downspout extension"}, {"slug": "test-your-smoke-alarms", "text": "test your smoke alarms smoke alarms only help if they work. a monthly test takes seconds. smoke alarm detector battery chirp test fire safety safety smoke alarm replacement batteries"}, {"slug": "holiday-lights-safety", "text": "hang holiday lights safely before the lights go up, a quick inspection and the right gear keep your display safe all season. holiday christmas lights outdoor extension cord timer clips gfci seasonal safety outdoor-rated plug-in timer plastic light clips outdoor-rated extension cord"}, {"slug": "real-christmas-tree-safety", "text": "keep a real tree safe a fresh, watered tree is much harder to ignite than a dry one. christmas tree real tree water fire safety heat seasonal safety tree stand with a big water reservoir tree watering funnel"}, {"slug": "check-washing-machine-hoses", "text": "check your washing machine hoses rubber washer hoses can burst and put gallons of water on the floor in minutes. washing machine washer hoses burst leak braided shutoff laundry plumbing braided stainless-steel washer hoses"}, {"slug": "space-heater-safety", "text": "use a space heater safely space heaters are handy in winter, but they need room and the right outlet. space heater heating fire safety outlet tip-over winter hvac safety space heater with tip-over shutoff"}, {"slug": "garbage-disposal-dos-and-donts", "text": "what not to put down the disposal big cooking days are busy days for plumbers. a few habits keep the disposal running. garbage disposal sink clog peels grease eggshells coffee grounds kitchen plumbing countertop scrap bin"}, {"slug": "stop-window-condensation", "text": "stop wet windows in winter waking up to wet windows is common once the heat kicks on, but that water can stain the paint and rot the sill if it sits there. window condensation wet windows humidity moisture sill mold humidifier hvac cleaning indoor humidity monitor (hygrometer) microfiber cloths"}, {"slug": "degrease-the-range-hood-filter", "text": "degrease the range hood filter after a lot of cooking, your range hood filter is probably coated in grease. most metal mesh filters pop right out. range hood filter grease kitchen degrease baking soda soak kitchen cleaning grease-cutting dish soap baking soda soft nylon brush replacement mesh hood filter"}, {"slug": "carbon-monoxide-alarms", "text": "carbon monoxide alarms if your home has gas appliances, a fireplace, or an attached garage, you need carbon monoxide (co) alarms. co has no smell or color. carbon monoxide co alarm detector safety safety carbon monoxide alarm"}, {"slug": "check-under-every-sink", "text": "check under every sink a small leak caught early is a cheap fix. one found months later can mean rot and mold. under sink leak drip cabinet pipes mold plumbing plumbing flashlight water leak sensor"}, {"slug": "check-your-fire-extinguisher", "text": "check your fire extinguisher take 10 seconds to make sure your fire extinguisher is ready. fire extinguisher gauge pin seal kitchen safety safety kitchen fire extinguisher extinguisher wall bracket"}, {"slug": "is-your-toilet-running", "text": "is your toilet running? hear your toilet refill when nobody used it? a leaky flapper is a common cause, and this test takes 15 minutes. toilet running flapper leak water food coloring tank plumbing toilet flapper food coloring"}, {"slug": "fix-a-drafty-door", "text": "fix a drafty front door if you can see daylight around your front door, your heat is leaking out too. draft door weatherstripping door sweep cold air winter energy seasonal hvac foam weatherstrip tape door sweep"}, {"slug": "test-gfci-outlets", "text": "test your gfci outlets those outlets with test and reset buttons in your kitchen and bathrooms are gfcis, and they can wear out. gfci outlet test reset kitchen bathroom electrical safety safety "}, {"slug": "wash-the-ice-bin", "text": "wash the fridge ice bin if the ice tastes stale or smells like leftovers, empty the bin and start fresh. ice bin ice maker fridge freezer stale ice clean kitchen cleaning mild dish soap microfiber cloths"}];</script>
-<script src="assets/search.js"></script>
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p class="footer-name">Before It Breaks</p>
@@ -146,11 +274,14 @@
       <a href="about.html">About</a>
       <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
       <a href="privacy.html">Privacy Policy</a>
-      <a href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Facebook Page</a>
+      <a href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Facebook Page<span class="sr-only"> (opens in a new tab)</span></a>
     </nav>
     <p class="footer-disclose">As an Amazon Associate I earn from qualifying purchases.</p>
     <p class="footer-legal">General home-maintenance information only, not professional advice. For gas, electrical panels, roofs, or structural work, hire a licensed pro.</p>
   </div>
 </footer>
+<script src="assets/match.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/search.js"></script>
 </body>
 </html>
