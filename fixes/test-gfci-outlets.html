@@ -1,43 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+try{var bibText=localStorage.getItem("bib-text");if(bibText==="large"||bibText==="larger")document.documentElement.setAttribute("data-text",bibText);}catch(e){}
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name='impact-site-verification' value='84f32f9e-278f-47a2-99d5-30d1c914da2f'>
-<title>Test Your GFCI Outlets | Before It Breaks</title>
+<title>Test Your Safety Outlets (GFCI) | Before It Breaks</title>
 <meta name="description" content="Those outlets with TEST and RESET buttons in your kitchen and bathrooms are GFCIs, and they can wear out.">
 <link rel="icon" href="../favicon.png">
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
-<body>
+<body data-page="fix">
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap header-row">
+  <div class="sticky-tools">
+    <div class="wrap tools-row">
+      <nav class="main-nav" aria-label="Main">
+        <a class="nav-btn nav-home" href="../index.html">Home</a>
+        <a class="nav-btn nav-back" id="go-back" href="../index.html">Back</a>
+      </nav>
+      <form class="search" role="search" action="../index.html" method="get">
+        <label class="search-label" for="q">Search fixes</label>
+        <div class="search-row">
+          <input id="q" name="q" type="search" placeholder="toilet, filter, winter" autocomplete="off" spellcheck="true" enterkeyhint="search">
+          <button type="submit" class="search-go">Search</button>
+          <button type="button" class="clear-search" id="clear-search" hidden>Clear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="wrap identity">
     <a class="brand" href="../index.html">
-      <img src="../assets/logo-96.png" alt="" width="48" height="48">
+      <img src="../assets/logo-96.png" alt="" width="64" height="64">
       <span class="brand-text"><span class="brand-name">Before It Breaks</span><span class="brand-tag">Small fixes. Big savings.</span></span>
     </a>
-    <nav class="nav" aria-label="Main"><a href="../index.html">Fixes</a><a href="../about.html">About</a><a href="https://www.facebook.com/beforeitbreakstips/" rel=noopener target=_blank>Facebook</a></nav>
+    <div class="text-size" role="group" aria-labelledby="text-size-label">
+      <span class="text-size-label" id="text-size-label">Text size</span>
+      <button type="button" data-text="medium" aria-pressed="true">Medium</button>
+      <button type="button" data-text="large" aria-pressed="false">Large</button>
+      <button type="button" data-text="larger" aria-pressed="false">Larger</button>
+    </div>
+    <nav class="more-nav" aria-label="More pages">
+      <a href="../about.html">About</a>
+      <a href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Facebook page<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
   </div>
+  <p class="disclose-bar">As an Amazon Associate I earn from qualifying purchases. Some links on this site may be affiliate links. <a href="../affiliate-disclosure.html">Read the affiliate disclosure</a>.</p>
+  <p class="sr-only" id="text-size-status" aria-live="polite"></p>
 </header>
-<p class="disclose-bar">As an Amazon Associate I earn from qualifying purchases. Some links on this site may be affiliate links. <a href="../affiliate-disclosure.html">Learn more</a></p>
-<main class="fix-main">
+<main id="main" class="fix-main" tabindex="-1">
 <div class="wrap narrow">
-  <a class="back" href="../index.html">← All fixes</a>
-  <div class="fix-kicker"><a class="chip" href="../index.html?room=Safety">Safety</a><span class="time">About 5 min</span></div>
-  <h1>Test Your GFCI Outlets</h1>
+
+
+  <div class="fix-kicker"><p class="time">Takes about 5 minutes</p><a class="room-link" href="../index.html?room=Safety">More safety fixes</a></div>
+  <h1>Test Your Safety Outlets (GFCI)</h1>
   <p class="fix-lede">Those outlets with TEST and RESET buttons in your kitchen and bathrooms are GFCIs, and they can wear out.</p>
-  <figure class="fix-hero-img"><img src="../img/test-gfci-outlets.jpg" alt="Before It Breaks illustration: Test Your GFCI Outlets" width="1080" height="1350"></figure>
-  <p class="seen">As seen in our Facebook photo. <a href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Follow Before It Breaks</a></p>
-  <h2>How to do it</h2>
-  <ol class="steps"><li><span class="num">1</span><div><h3>Press TEST</h3><p>Once a month, press TEST. The power to the outlet should cut off.</p></div></li><li><span class="num">2</span><div><h3>Press RESET</h3><p>Press RESET to restore power.</p></div></li><li><span class="num">3</span><div><h3>Note any problems</h3><p>If it won&#x27;t trip or won&#x27;t reset, it needs to be replaced.</p></div></li></ol>
-  <aside class="safety"><strong>Safety note</strong><p>If a GFCI won&#x27;t trip or won&#x27;t reset, have an electrician replace it. Don&#x27;t try to rewire it yourself.</p></aside>
+  <aside class="safety"><h2>Safety note</h2><p>If a GFCI won&#x27;t trip or won&#x27;t reset, have an electrician replace it. Don&#x27;t try to rewire it yourself.</p></aside>
+  <div class="steps-toolbar"><h2 id="steps-heading">How to do it</h2><button type="button" class="btn btn-secondary" id="print-steps">Print these steps</button></div>
+  <ol class="steps" role="list"><li><span class="num" aria-hidden="true">1</span><div><h3>Press TEST</h3><p>Once a month, press TEST. The power to the outlet should cut off.</p></div></li><li><span class="num" aria-hidden="true">2</span><div><h3>Press RESET</h3><p>Press RESET to restore power.</p></div></li><li><span class="num" aria-hidden="true">3</span><div><h3>Note any problems</h3><p>If it won&#x27;t trip or won&#x27;t reset, it needs to be replaced.</p></div></li></ol>
+  <figure class="fix-hero-img"><img src="../img/test-gfci-outlets.jpg" alt="Before It Breaks illustration: Test Your Safety Outlets, also called GFCI outlets" width="1080" height="1350"></figure>
+  <p class="seen">As seen in our Facebook photo. <a href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Follow Before It Breaks<span class="sr-only"> (opens in a new tab)</span></a></p>
+
   <h2>What you’ll need</h2><p class="note">Nothing to buy for this one. Just a minute of your time.</p>
+<p class="page-actions"><a class="btn back-to-list" href="../index.html">Back to all fixes</a></p>
+
 </div>
 <section class="newsletter" aria-labelledby="nl-h">
   <div class="nl-inner">
     <h2 id="nl-h">Get the monthly checklist</h2>
     <p>A short list of small jobs for each month is coming soon. For now, follow us on Facebook to get new fixes as they post.</p>
-    <a class="btn" href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Follow on Facebook</a>
+    <a class="btn" href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Follow on Facebook<span class="btn-note">Opens a new tab</span></a>
   </div>
 </section>
 </main>
@@ -50,11 +84,12 @@
       <a href="../about.html">About</a>
       <a href="../affiliate-disclosure.html">Affiliate Disclosure</a>
       <a href="../privacy.html">Privacy Policy</a>
-      <a href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Facebook Page</a>
+      <a href="https://www.facebook.com/beforeitbreakstips/" rel="noopener" target="_blank">Facebook Page<span class="sr-only"> (opens in a new tab)</span></a>
     </nav>
     <p class="footer-disclose">As an Amazon Associate I earn from qualifying purchases.</p>
     <p class="footer-legal">General home-maintenance information only, not professional advice. For gas, electrical panels, roofs, or structural work, hire a licensed pro.</p>
   </div>
 </footer>
+<script src="../assets/nav.js"></script>
 </body>
 </html>
